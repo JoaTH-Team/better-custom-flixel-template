@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://lime.openfl.org/project/1.0.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd">
+
+	<!-- Application Settings -->
+	<app 
+		title="BetterFlixelTemplate" 
+		file="BetterFlixelTemplate" 
+		main="Main" 
+		version="0.0.1" 
+		company="HaxeFlixel" 
+		preloader="flixel.system.FlxPreloader" 
+	/>
+
+	<!-- Window Settings -->
+	<window 
+		width="640" 
+		height="480" 
+		fps="60" 
+		background="#000000" 
+		hardware="true" 
+		vsync="false" 
+	/>
+
+	<!-- Target Settings -->
+	<window if="html5" resizable="true" />
+	<window if="desktop" resizable="true" />
+	<window if="mobile" fullscreen="true" />
+
+	<!-- Build Paths -->
+	<set name="BUILD_DIR" value="export/debug" if="debug" />
+	<set name="BUILD_DIR" value="export/release" unless="debug" />
+
+	<source path="source" />
+	<assets path="assets" />
+
+	<!-- Libraries -->
+	<haxelib name="flixel" version="6.1.1" />
+	<haxelib name="flixel-addons" version="3.3.2" />
+	<haxelib name="flixel-ui" version="2.6.4" />
+
+	<haxelib name="hscript" version="2.6.0" if="debug" />
+	<haxelib name="hscript-iris" version="1.1.3" />
+	<haxelib name="hxluajit-wrapper" version="1.0.0" />
+
+	<haxelib name="hxvlc" version="2.2.4" />
+
+	<haxelib name="polymod" version="1.8.0" />
+
+	<haxelib name="cataclysm" version="1.0.0" />
+
+	<!-- Haxedefines -->
+	<haxedef name="FLX_RECORD" />
+	<haxedef name="FLX_NO_DEBUG" unless="debug" />
+	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN" />
+	<haxedef name="FLX_NO_SOUND_TRAY" />
+	<haxedef name="FLX_NO_HEALTH" />
+	
+	<haxedef name="hscriptPos" />
+	<haxedef name="analyzer-optimize" />
+	<haxedef name="no-deprecation-warnings" />
+	<haxedef name="message.reporting" value="pretty" />
+	<section if="cataclysm">
+		<haxedef name="HXCPP_CHECK_POINTER" />
+		<haxedef name="HXCPP_CATCH_SEGV" />
+		<haxedef name="HXCPP_STACK_LINE" />
+		<haxedef name="HXCPP_STACK_TRACE" />
+		<haxedef name="openfl-enable-handle-error" />
+	</section>
+
+	<!-- Haxeflags -->
+	<haxeflag name="-dce" value="no" />
+	<haxeflag name="--macro" value="include('flixel', true, ['flixel.addons.editors.spine.*', 'flixel.addons.nape.*', 'flixel.system.macros.*'])" />
+
+	<!-- Target Optimizations -->
+	<haxedef name="FLX_NO_MOUSE" if="mobile" />
+	<haxedef name="FLX_NO_KEYBOARD" if="mobile" />
+	<haxedef name="FLX_NO_TOUCH" if="desktop" />
+
+	<!-- Define For Game -->
+	<!-- For disable some stuff, just simple remove that line or comment them -->
+	<define name="USING_POLYMOD" if="polymod" /> <!-- Allow to using polymod for modding game -->
+	<define name="USING_HSCRIPT" if="hscript-iris" /> <!-- Allow to using hscript-iris for scripting game using haxe script -->
+	<define name="USING_LUA" if="hxluajit-wrapper" /> <!-- Allow to using hxluajit-wrapper for scripting game using lua -->
+	<define name="USING_CRASH_HANDLER" if="cataclysm" /> <!-- Allow to using cataclysm for handler crash game -->
+	<define name="USING_VIDEO" if="hxvlc" /> <!-- Allow to using hxvlc for playing video and stuff -->
+</project>
